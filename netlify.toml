@@ -1,0 +1,33 @@
+# Configuración automática de despliegue para Netlify — ATRIL v5.0 (FundaOboeHJK)
+# Rama recomendada en Netlify: feature/auth-y-reserva-modular
+# Variables obligatorias en Netlify (Site configuration -> Environment variables):
+#   - EXPO_PUBLIC_SUPABASE_URL
+#   - EXPO_PUBLIC_SUPABASE_ANON_KEY
+
+[build]
+  command = "npm run build:web"
+  publish = "dist"
+  functions = "netlify/functions-disabled"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--legacy-peer-deps"
+  CI = "true"
+  ATRIL_ENV = "staging"
+  SECRETS_SCAN_OMIT_KEYS = "EXPO_PUBLIC_SUPABASE_URL,EXPO_PUBLIC_SUPABASE_ANON_KEY"
+
+# Fallback SPA para Expo Web (evita 404 al recargar cualquier ruta)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cabeceras de seguridad HTTP endurecidas (SEG-06)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none';"

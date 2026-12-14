@@ -1,0 +1,11 @@
+# Configuración automática de Dependabot — ATRIL v5.0 (Punto #19 seguridad de dependencias)
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "security"
+      - "dependencies"
